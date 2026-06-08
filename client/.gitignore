@@ -1,0 +1,13 @@
+node_modules
+.env
+.DS_Store
+dist
+.vercel
+*.log
+coverage
+.nyc_output
+
+# Production secrets
+.env
+server/.env.production
+deployment/certbot/

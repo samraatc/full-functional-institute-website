@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --neu-bg: #e8edf2;
+    --neu-shadow-light: #ffffff;
+    --neu-shadow-dark: #c5ccd5;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--neu-bg); }
+
+  /* Prevent horizontal overflow on mobile */
+  html, body { overflow-x: hidden; }
+}
+
+@layer components {
+  .neu-card    { @apply bg-neu-bg rounded-neu shadow-neu transition-shadow duration-300; }
+  .neu-btn     { @apply bg-neu-bg rounded-neu-btn shadow-neu border-none transition-all duration-150 cursor-pointer; }
+  .neu-input   { @apply bg-neu-bg rounded-neu-sm shadow-neu-pressed border-none outline-none px-4 py-2.5 w-full text-sm; }
+  .section-pad { @apply py-6 md:py-8; }
+  .container-admin { @apply max-w-full px-4 sm:px-6; }
+}
+
+/* Ant Design theme overrides */
+.ant-table { background: transparent !important; }
+.ant-table-thead > tr > th { background: #d4ecf7 !important; color: #1E3A5F !important; font-weight: 600 !important; }
+.ant-table-tbody > tr:hover > td { background: #e8edf2 !important; }
+.ant-pagination-item-active { border-color: #1E3A5F !important; }
+.ant-pagination-item-active a { color: #1E3A5F !important; }
+
+/* ── Responsive: Ant Design table fixes ── */
+@media (max-width: 639px) {
+  /* Smaller table fonts on mobile */
+  .ant-table { font-size: 12px !important; }
+  .ant-table-thead > tr > th { font-size: 11px !important; padding: 8px 6px !important; }
+  .ant-table-tbody > tr > td { padding: 8px 6px !important; }
+
+  /* Ant Design pagination: compact on mobile */
+  .ant-pagination { gap: 2px !important; }
+  .ant-pagination-item { min-width: 28px !important; height: 28px !important; line-height: 28px !important; }
+
+  /* Ant modals: full width on mobile */
+  .ant-modal { max-width: calc(100vw - 24px) !important; margin: 12px auto !important; }
+  .ant-modal .ant-modal-body { padding: 12px !important; }
+  .ant-modal .ant-modal-header { padding: 12px 12px 0 !important; }
+  .ant-modal .ant-modal-footer { padding: 8px 12px !important; }
+
+  /* Ant Select compact */
+  .ant-select-selector { font-size: 13px !important; }
+
+  /* Ant Descriptions responsive */
+  .ant-descriptions-bordered .ant-descriptions-item-label,
+  .ant-descriptions-bordered .ant-descriptions-item-content {
+    padding: 6px 8px !important;
+    font-size: 12px !important;
+  }
+
+  /* Ant Tabs */
+  .ant-tabs-tab { padding: 8px 12px !important; font-size: 13px !important; }
+}
+
+/* ── Responsive: Quill editor ── */
+@media (max-width: 639px) {
+  .ql-toolbar { flex-wrap: wrap; }
+  .ql-toolbar .ql-formats { margin-right: 8px !important; }
+  .ql-editor { min-height: 250px !important; font-size: 14px !important; }
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c5ccd5; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a0a8b4; }

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admission/verify
+Disallow: /certificate/verify
+
+# Block admin panel at top-level (it's a separate app but be explicit)
+Disallow: /admin
+
+Sitemap: https://www.dccinfotech.com/sitemap.xml

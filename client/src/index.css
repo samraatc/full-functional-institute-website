@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Oxford chrome */
+    --ox-navy: #002147;
+    --ox-navy-light: #0a2f5c;
+    --ox-navy-dark: #001631;
+
+    /* Neumorphic tokens (retained for toasts / shared bits) */
+    --neu-bg: #e8edf2;
+    --neu-shadow-light: #ffffff;
+    --neu-shadow-dark: #c5ccd5;
+    --neu-shadow-raised: 8px 8px 16px #c5ccd5, -8px -8px 16px #ffffff;
+    --neu-shadow-hover: 12px 12px 24px #c5ccd5, -12px -12px 24px #ffffff;
+    --neu-shadow-pressed: inset 4px 4px 8px #c5ccd5, inset -4px -4px 8px #ffffff;
+
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+    --z-tooltip: 600;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    /* Public site sits on white, Oxford-style — NOT the neu grey */
+    background-color: #ffffff;
+    color: #1a1a2e;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+    .parallax-layer { transform: none !important; }
+  }
+}
+
+@layer components {
+  /* ── Layout helpers ── */
+  .container-main {
+    @apply max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section-pad {
+    @apply py-14 md:py-20 lg:py-24;
+  }
+
+  /* ── Oxford editorial heading underline (small kicker bar) ── */
+  .kicker {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary-600;
+  }
+  .kicker::before {
+    content: '';
+    @apply inline-block w-8 h-px bg-primary-600;
+  }
+
+  /* ── Oxford-style "card with image + serif title + arrow" ── */
+  .ox-card {
+    @apply relative block overflow-hidden bg-white border-b-2 border-transparent
+           transition-all duration-300;
+  }
+  .ox-card:hover {
+    @apply border-primary-600;
+  }
+  .ox-card-media {
+    @apply relative aspect-[16/10] overflow-hidden bg-oxford;
+  }
+  .ox-card-media img {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-out;
+  }
+  .ox-card:hover .ox-card-media img {
+    transform: scale(1.06);
+  }
+
+  /* Arrow link (Oxford uses an underlined arrow link a lot) */
+  .ox-arrow-link {
+    @apply inline-flex items-center gap-2 font-semibold text-oxford
+           border-b-2 border-primary-600 pb-0.5 transition-colors duration-200
+           hover:text-primary-600;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold
+           transition-all duration-200 rounded-sm px-6 py-3 text-sm
+           focus-visible:outline-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-oxford text-white hover:bg-oxford-light;
+  }
+  .btn-accent {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700;
+  }
+  .btn-outline {
+    @apply btn border-2 border-oxford text-oxford hover:bg-oxford hover:text-white;
+  }
+  .btn-ghost-light {
+    @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-oxford;
+  }
+
+  /* ── Warm review buttons: red / yellow / orange + orange glow ── */
+  .btn-red {
+    @apply btn text-white;
+    background-color: #D62828;
+  }
+  .btn-red:hover { background-color: #B01E1E; box-shadow: 0 6px 18px rgba(214,40,40,0.35); }
+
+  .btn-yellow {
+    @apply btn;
+    background-color: #F6C445; color: #5A3E00;
+  }
+  .btn-yellow:hover { background-color: #EBB42A; box-shadow: 0 6px 18px rgba(246,196,69,0.4); }
+
+  .btn-orange {
+    @apply btn text-white;
+    background-color: #F77F00;
+  }
+  .btn-orange:hover { background-color: #E06E00; box-shadow: 0 6px 18px rgba(247,127,0,0.4); }
+
+  /* Red -> orange gradient CTA with an animated warm glow on hover */
+  .btn-warm {
+    @apply btn text-white;
+    background-image: linear-gradient(90deg, #D62828 0%, #F77F00 100%);
+    transition: box-shadow .25s ease, transform .15s ease;
+  }
+  .btn-warm:hover { box-shadow: 0 8px 26px rgba(247,127,0,0.45); transform: translateY(-1px); }
+  .btn-warm:active { transform: translateY(0); }
+
+  /* ── Form field (clean Oxford style, not neumorphic) ── */
+  .field {
+    @apply w-full rounded-sm border border-gray-300 bg-white px-4 py-3 text-base text-gray-800;
+  }
+}

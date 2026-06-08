@@ -1,0 +1,14 @@
+import { configureStore } from '@reduxjs/toolkit';
+import { baseApi } from '../api/baseApi';
+import authReducer from '../features/authSlice';
+import uiReducer from '../features/uiSlice';
+
+export const store = configureStore({
+  reducer: {
+    [baseApi.reducerPath]: baseApi.reducer,
+    auth: authReducer,
+    ui:   uiReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(baseApi.middleware),
+});

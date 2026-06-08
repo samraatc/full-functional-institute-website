@@ -1,0 +1,81 @@
+# ============================================================
+# DCC Infotech — Production stack
+#   mongo · api · client (public) · admin · nginx (reverse proxy)
+# Compose reads matching vars from the root .env file.
+# ============================================================
+services:
+  mongo:
+    image: mongo:7
+    container_name: dcc-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-dccroot}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-CHANGE_MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: dccinfotech
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks: [dccnet]
+
+  api:
+    build:
+      context: ./server
+    container_name: dcc-api
+    restart: unless-stopped
+    env_file:
+      - ./server/.env.production
+    depends_on:
+      mongo:
+        condition: service_healthy
+    expose:
+      - "5000"
+    networks: [dccnet]
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: ${PUBLIC_API_URL:-https://api.dccinfotech.com/api}
+        VITE_CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-diwqowdoo}
+    container_name: dcc-client
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks: [dccnet]
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        VITE_API_URL: ${PUBLIC_API_URL:-https://api.dccinfotech.com/api}
+    container_name: dcc-admin
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks: [dccnet]
+
+  nginx:
+    build:
+      context: ./deployment/nginx
+    container_name: dcc-nginx
+    restart: unless-stopped
+    depends_on: [api, client, admin]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deployment/certbot/www:/var/www/certbot
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks: [dccnet]
+
+volumes:
+  mongo_data:
+
+networks:
+  dccnet:
+    driver: bridge

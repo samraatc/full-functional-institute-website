@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Core pages -->
+  <url>
+    <loc>https://www.dccinfotech.com/</loc>
+    <priority>1.0</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/courses</loc>
+    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/admission</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/about</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/contact</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/placement</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/gallery</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/franchise</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/blog</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.dccinfotech.com/careers</loc>
+    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- Popular course pages — update slugs after seeding -->
+  <url><loc>https://www.dccinfotech.com/courses/dca</loc><priority>0.8</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/adca</loc><priority>0.8</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/pgdca</loc><priority>0.8</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/tally</loc><priority>0.7</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/dtp</loc><priority>0.7</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/bca</loc><priority>0.7</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/bba</loc><priority>0.7</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/mca</loc><priority>0.7</priority></url>
+  <url><loc>https://www.dccinfotech.com/courses/ms-office</loc><priority>0.6</priority></url>
+
+</urlset>

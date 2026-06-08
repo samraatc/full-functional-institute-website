@@ -1,0 +1,20 @@
+{
+  "name": "dcc-infotech-e2e",
+  "version": "1.0.0",
+  "description": "Playwright E2E + accessibility tests for DCC Infotech",
+  "scripts": {
+    "test":          "playwright test",
+    "test:ui":       "playwright test --ui",
+    "test:debug":    "playwright test --debug",
+    "test:headed":   "playwright test --headed",
+    "test:public":   "playwright test tests/public/",
+    "test:admin":    "playwright test tests/admin/",
+    "test:a11y":     "playwright test tests/a11y.spec.js",
+    "test:smoke":    "playwright test tests/smoke.spec.js --project=chromium",
+    "report":        "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@axe-core/playwright": "^4.9.1"
+  }
+}

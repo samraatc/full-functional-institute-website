@@ -1,0 +1,33 @@
+import { useRef, useState, useEffect } from 'react';
+
+/**
+ * Intersection Observer hook for scroll reveals.
+ * @param {number} threshold - Visibility ratio to trigger (0–1)
+ * @param {boolean} once - Unobserve after first intersection
+ */
+export function useInView(threshold = 0.15, once = true) {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          if (once) observer.unobserve(el);
+        } else if (!once) {
+          setInView(false);
+        }
+      },
+      { threshold }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold, once]);
+
+  return { ref, inView };
+}

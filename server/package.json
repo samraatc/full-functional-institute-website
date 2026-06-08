@@ -1,0 +1,42 @@
+{
+  "name": "dcc-infotech-server",
+  "version": "1.0.0",
+  "description": "DCC Infotech REST API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "multer": "^1.4.5-lts.1",
+    "cloudinary": "^2.3.1",
+    "nodemailer": "^6.9.13",
+    "qrcode": "^1.5.3",
+    "pdfkit": "^0.15.0",
+    "express-rate-limit": "^7.3.1",
+    "helmet": "^7.1.0",
+    "express-mongo-sanitize": "^2.2.0",
+    "xss-clean": "^0.1.4",
+    "hpp": "^0.2.3",
+    "cors": "^2.8.5",
+    "morgan": "^1.10.0",
+    "winston": "^3.13.0",
+    "joi": "^17.13.1",
+    "dotenv": "^16.4.5",
+    "cookie-parser": "^1.4.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.3",
+    "vitest": "^1.6.0",
+    "supertest": "^7.0.0"
+  }
+}
